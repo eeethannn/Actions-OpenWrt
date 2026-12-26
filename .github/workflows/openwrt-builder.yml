@@ -27,6 +27,8 @@ env:
   UPLOAD_FIRMWARE: true
   UPLOAD_RELEASE: true
   TZ: Asia/Shanghai
+  SSH_ACTIONS: true
+
 
 jobs:
   build:
