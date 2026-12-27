@@ -22,7 +22,7 @@
 
 # 拉取 xiaodoudou UU 游戏加速器插件
 git clone --depth=1 https://github.com/xiaodoudou/luci-app-uugamebooster.git package/luci-app-uugamebooster
-
+sed -i 's/libstdcpp6/libstdcpp/g' package/luci-app-uugamebooster/*/Makefile
 # 拉取 AdGuard Home（MinimaxFlora JS 新版）
 git clone --depth=1 -b main https://github.com/MinimaxFlora/luci-app-adguardhome.git package/luci-app-adguardhome
 
