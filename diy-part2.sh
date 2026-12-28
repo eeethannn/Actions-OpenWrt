@@ -74,10 +74,9 @@ exit 0
 EOF
 chmod +x files/etc/uci-defaults/99-custom-network
 
-# 在 diy-part2.sh 中运行（如果是直接 clone 到 package/ 目录的，路径会自动匹配）
 UU_MAKEFILE=$(find package feeds -path "*/luci-app-uugamebooster/Makefile" 2>/dev/null | head -n1)
 if [ -n "$UU_MAKEFILE" ]; then
-  sed -i 's|chmod \([^ ]*\) /etc/init.d/uuplugin|\[ -n "$$IPKG_INSTROOT" \] || chmod \1 /etc/init.d/uuplugin|g' "$UU_MAKEFILE"
-  sed -i 's|chmod \([^ ]*\) /usr/libexec/uuplugin/\*|\[ -n "$$IPKG_INSTROOT" \] || chmod \1 /usr/libexec/uuplugin/*|g' "$UU_MAKEFILE"
-  sed -i 's|chmod \([^ ]*\) /usr/libexec/uuplugin/xt/\*|\[ -n "$$IPKG_INSTROOT" \] || chmod \1 /usr/libexec/uuplugin/xt/*|g' "$UU_MAKEFILE"
+  sed -i 's#chmod \([^ ]*\) /etc/init.d/uuplugin#[ -n "$$IPKG_INSTROOT" ] || chmod \1 /etc/init.d/uuplugin#g' "$UU_MAKEFILE"
+  sed -i 's#chmod \([^ ]*\) /usr/libexec/uuplugin/\*#[ -n "$$IPKG_INSTROOT" ] || chmod \1 /usr/libexec/uuplugin/*#g' "$UU_MAKEFILE"
+  sed -i 's#chmod \([^ ]*\) /usr/libexec/uuplugin/xt/\*#[ -n "$$IPKG_INSTROOT" ] || chmod \1 /usr/libexec/uuplugin/xt/*#g' "$UU_MAKEFILE"
 fi
